@@ -1,0 +1,298 @@
+/* Custom CSS for DeSantis Landscaping Website */
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Epilogue', 'Noto Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Mobile bottom navigation spacing */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 80px; /* Space for fixed bottom navigation */
+  }
+}
+
+/* Custom scrollbar for testimonials */
+.testimonials-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonials-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth transitions for interactive elements */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Custom button hover effects */
+.btn-primary {
+  background-color: #42a112;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #3a8f0f;
+}
+
+/* Service card hover effects */
+.service-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.service-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Header scroll effect */
+.header-scroll {
+  transition: box-shadow 0.3s ease;
+}
+
+/* Mobile menu styles */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 300px;
+  height: 100vh;
+  background: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  padding: 2rem;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.mobile-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Loading animation for images */
+.image-loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Custom focus styles for accessibility */
+button:focus,
+a:focus {
+  outline: 2px solid #42a112;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .mobile-menu,
+  .mobile-menu-overlay,
+  button {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  .hero-section {
+    background: none !important;
+    color: black !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .text-\[#6f8863\] {
+    color: #000 !important;
+  }
+  
+  .border-\[#dfe5dc\] {
+    border-color: #000 !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support (if needed in future) */
+@media (prefers-color-scheme: dark) {
+  /* Dark mode styles can be added here */
+}
+
+/* Custom container queries for better responsive design */
+@container (min-width: 480px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* Animation for testimonial cards */
+.testimonial-card {
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+.testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+.testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom gradient for hero section */
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(66, 161, 18, 0.1) 0%, rgba(19, 24, 17, 0.1) 100%);
+}
+
+/* Service icon animations */
+.service-icon {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.1);
+  color: #42a112;
+}
+
+/* Footer link hover effects */
+.footer-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #42a112;
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* Social media icon hover effects */
+.social-icon {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px);
+  color: #42a112;
+}
+
+/* Bottom navigation active state */
+.bottom-nav-item.active {
+  color: #131811;
+}
+
+.bottom-nav-item {
+  transition: color 0.3s ease;
+}
+
+.bottom-nav-item:hover {
+  color: #42a112;
+}
+
+/* Mobile bottom navigation improvements */
+@media (max-width: 767px) {
+  .bottom-nav-item {
+    padding: 8px 4px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .bottom-nav-item.active {
+    background-color: rgba(66, 161, 18, 0.1);
+  }
+  
+  .bottom-nav-item:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Desktop header improvements */
+@media (min-width: 768px) {
+  header {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+  
+  header nav a {
+    position: relative;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+  
+  header nav a:hover {
+    background-color: rgba(66, 161, 18, 0.1);
+  }
+  
+  header nav a:not(.bg-\[#42a112\]):hover {
+    color: #42a112;
+  }
+}
+
+/* Safe area support for mobile devices */
+.pb-safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Epilogue%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Contact Us - DeSantis Landscaping</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-white justify-between group/design-root overflow-x-hidden"
+      style='font-family: Epilogue, "Noto Sans", sans-serif;'
+    >
+      <div>
+        <!-- Header with Desktop Navigation -->
+        <header class="bg-white shadow-sm sticky top-0 z-50">
+          <div class="flex items-center justify-between p-4 pb-2">
+            <!-- Logo -->
+            <h2 class="text-[#131811] text-lg font-bold leading-tight tracking-[-0.015em]">
+              <a href="index.html">DESANTIS LANDSCAPING</a>
+            </h2>
+            
+            <!-- Desktop Navigation (hidden on mobile) -->
+            <nav class="hidden md:flex items-center space-x-8">
+              <a href="index.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Home</a>
+              <a href="services.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Services</a>
+              <a href="portfolio.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Portfolio</a>
+              <a href="about.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">About</a>
+              <a href="contact.html" class="bg-[#42a112] text-white px-4 py-2 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium">Contact</a>
+            </nav>
+            
+            <!-- Mobile Menu Button (hidden on desktop) -->
+            <button
+              class="md:hidden flex items-center justify-center w-12 h-12 bg-transparent text-[#131811]"
+              onclick="toggleMobileMenu()"
+              aria-label="Toggle mobile menu"
+            >
+              <div class="text-[#131811]" data-icon="List" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </header>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+          <div class="flex flex-col space-y-6">
+            <a href="index.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Home</a>
+            <a href="services.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Services</a>
+            <a href="portfolio.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Portfolio</a>
+            <a href="about.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">About</a>
+            <a href="contact.html" class="bg-[#42a112] text-white px-4 py-2 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium text-center" onclick="closeMobileMenu()">Contact</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="bg-gradient-to-br from-[#42a112] to-[#3a8f0f] text-white py-16">
+          <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-black mb-4">Contact Us</h1>
+            <p class="text-xl opacity-90">Ready to transform your outdoor space? Let's get started!</p>
+          </div>
+        </div>
+
+        <!-- Contact Content -->
+        <div class="max-w-6xl mx-auto px-4 py-12">
+          
+          <!-- Contact Form and Info -->
+          <div class="grid lg:grid-cols-2 gap-12 mb-16">
+            
+            <!-- Contact Form -->
+            <div>
+              <h2 class="text-3xl font-bold text-[#131811] mb-6">Get Your Free Quote</h2>
+              <p class="text-[#6f8863] mb-8">Fill out the form below and we'll get back to you within 24 hours with a detailed quote for your project.</p>
+              
+              <form id="contact-form" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label for="firstName" class="block text-sm font-medium text-[#131811] mb-2">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                  </div>
+                  <div>
+                    <label for="lastName" class="block text-sm font-medium text-[#131811] mb-2">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                  </div>
+                </div>
+                
+                <div>
+                  <label for="email" class="block text-sm font-medium text-[#131811] mb-2">Email Address *</label>
+                  <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                </div>
+                
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-[#131811] mb-2">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                </div>
+                
+                <div>
+                  <label for="address" class="block text-sm font-medium text-[#131811] mb-2">Property Address</label>
+                  <input type="text" id="address" name="address" class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                </div>
+                
+                <div>
+                  <label for="service" class="block text-sm font-medium text-[#131811] mb-2">Service Needed</label>
+                  <select id="service" name="service" class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                    <option value="">Select a service</option>
+                    <option value="landscape-design">Landscape Design</option>
+                    <option value="garden-maintenance">Garden Maintenance</option>
+                    <option value="hardscaping">Hardscaping</option>
+                    <option value="lawn-care">Lawn Care</option>
+                    <option value="consultation">Consultation Only</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label for="budget" class="block text-sm font-medium text-[#131811] mb-2">Estimated Budget</label>
+                  <select id="budget" name="budget" class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200">
+                    <option value="">Select budget range</option>
+                    <option value="under-5000">Under $5,000</option>
+                    <option value="5000-10000">$5,000 - $10,000</option>
+                    <option value="10000-25000">$10,000 - $25,000</option>
+                    <option value="25000-50000">$25,000 - $50,000</option>
+                    <option value="over-50000">Over $50,000</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label for="message" class="block text-sm font-medium text-[#131811] mb-2">Project Description *</label>
+                  <textarea id="message" name="message" rows="5" required placeholder="Please describe your landscaping project, timeline, and any specific requirements..." class="w-full px-4 py-3 border border-[#dfe5dc] rounded-lg focus:ring-2 focus:ring-[#42a112] focus:border-transparent outline-none transition-all duration-200 resize-none"></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-[#42a112] text-white px-6 py-3 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium">Send Message</button>
+              </form>
+            </div>
+            
+            <!-- Contact Information -->
+            <div>
+              <h2 class="text-3xl font-bold text-[#131811] mb-6">Get in Touch</h2>
+              <p class="text-[#6f8863] mb-8">We're here to help with all your landscaping needs. Contact us today to schedule your free consultation.</p>
+              
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <div class="bg-[#42a112] p-3 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="white" viewBox="0 0 256 256">
+                      <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-[#131811] mb-1">Phone</h3>
+                    <p class="text-[#6f8863]">(555) 123-4567</p>
+                    <p class="text-[#6f8863] text-sm">Mon-Fri: 8AM-6PM, Sat: 9AM-4PM</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start space-x-4">
+                  <div class="bg-[#42a112] p-3 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="white" viewBox="0 0 256 256">
+                      <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-[#131811] mb-1">Email</h3>
+                    <p class="text-[#6f8863]">info@desantislandscaping.com</p>
+                    <p class="text-[#6f8863] text-sm">We respond within 24 hours</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start space-x-4">
+                  <div class="bg-[#42a112] p-3 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="white" viewBox="0 0 256 256">
+                      <path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-[#131811] mb-1">Service Area</h3>
+                    <p class="text-[#6f8863]">Central Valley & Surrounding Areas</p>
+                    <p class="text-[#6f8863] text-sm">Free estimates within 25 miles</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start space-x-4">
+                  <div class="bg-[#42a112] p-3 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="white" viewBox="0 0 256 256">
+                      <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,184a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM96,184a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Zm24,0a8,8,0,0,1-16,0V128a8,8,0,0,1,16,0Zm24,0a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Zm24,0a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm24,0a8,8,0,0,1-16,0V128a8,8,0,0,1,16,0Zm24,0a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-[#131811] mb-1">Emergency Service</h3>
+                    <p class="text-[#6f8863]">(555) 123-HELP</p>
+                    <p class="text-[#6f8863] text-sm">24/7 for urgent landscaping issues</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Social Media Links -->
+              <div class="mt-8 pt-8 border-t border-[#dfe5dc]">
+                <h3 class="font-semibold text-[#131811] mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                  <a href="#" class="bg-[#42a112] p-3 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="white" viewBox="0 0 256 256">
+                      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path>
+                    </svg>
+                  </a>
+                  <a href="#" class="bg-[#42a112] p-3 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="white" viewBox="0 0 256 256">
+                      <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40Z"></path>
+                    </svg>
+                  </a>
+                  <a href="#" class="bg-[#42a112] p-3 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="white" viewBox="0 0 256 256">
+                      <path d="M247.39,68.94A8,8,0,0,0,240,64H209.57A48.66,48.66,0,0,0,168.1,40a46.91,46.91,0,0,0-33.75,13.7A47.9,47.9,0,0,0,120,88v6.09C79.74,83.47,46.81,50.72,46.46,50.37a8,8,0,0,0-13.65,4.92c-4.31,47.79,9.57,79.77,22,98.18a110.93,110.93,0,0,0,21.88,24.2c-15.23,17.53-39.21,26.74-39.47,26.84a8,8,0,0,0-3.85,11.93c.75,1.12,3.75,5.05,11.08,8.72C53.51,229.7,65.48,232,80,232c70.67,0,129.72-54.42,135.75-124.44l29.91-29.9A8,8,0,0,0,247.39,68.94Z"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Section -->
+          <div class="bg-[#f8faf6] rounded-2xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-[#131811] text-center mb-12">Frequently Asked Questions</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 class="font-semibold text-[#131811] mb-2">How long does a typical landscaping project take?</h3>
+                <p class="text-[#6f8863] text-sm mb-6">Project timelines vary based on scope and size. Small projects may take 1-2 days, while complete landscape redesigns can take 1-2 weeks. We'll provide a detailed timeline with your quote.</p>
+                
+                <h3 class="font-semibold text-[#131811] mb-2">Do you provide free estimates?</h3>
+                <p class="text-[#6f8863] text-sm mb-6">Yes! We offer free, no-obligation consultations and detailed written estimates for all projects within our service area.</p>
+                
+                <h3 class="font-semibold text-[#131811] mb-2">What's included in your maintenance services?</h3>
+                <p class="text-[#6f8863] text-sm">Our maintenance packages include regular mowing, trimming, fertilization, weed control, seasonal cleanup, and plant health monitoring. We customize plans based on your specific needs.</p>
+              </div>
+              <div>
+                <h3 class="font-semibold text-[#131811] mb-2">Are you licensed and insured?</h3>
+                <p class="text-[#6f8863] text-sm mb-6">Yes, we are fully licensed, bonded, and insured. We carry comprehensive liability insurance and workers' compensation for your protection and peace of mind.</p>
+                
+                <h3 class="font-semibold text-[#131811] mb-2">Do you offer seasonal services?</h3>
+                <p class="text-[#6f8863] text-sm mb-6">Absolutely! We provide year-round services including spring cleanup, summer maintenance, fall leaf removal, and winter preparation to keep your landscape beautiful in every season.</p>
+                
+                <h3 class="font-semibold text-[#131811] mb-2">What payment methods do you accept?</h3>
+                <p class="text-[#6f8863] text-sm">We accept cash, checks, and all major credit cards. For larger projects, we offer flexible payment plans to make your dream landscape more affordable.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation (Mobile Only) -->
+      <div class="md:hidden">
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-[#f2f4f0] px-4 pb-safe-area-inset-bottom">
+          <div class="flex gap-2 pt-2">
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-[#6f8863] bottom-nav-item" href="index.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="services.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="Tree" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M198.1,62.6a76,76,0,0,0-140.2,0A72.27,72.27,0,0,0,16,127.8C15.89,166.62,47.36,199,86.14,200A71.68,71.68,0,0,0,120,192.49V232a8,8,0,0,0,16,0V192.49A71.45,71.45,0,0,0,168,200l1.86,0c38.78-1,70.25-33.36,70.14-72.18A72.26,72.26,0,0,0,198.1,62.6Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#131811] bottom-nav-item active" href="contact.html">
+              <div class="text-[#131811] flex h-8 items-center justify-center" data-icon="Phone" data-size="24px" data-weight="fill">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="about.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8Z"></path>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Epilogue%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Our Services - DeSantis Landscaping</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-white justify-between group/design-root overflow-x-hidden"
+      style='font-family: Epilogue, "Noto Sans", sans-serif;'
+    >
+      <div>
+        <!-- Header with Desktop Navigation -->
+        <header class="bg-white shadow-sm sticky top-0 z-50">
+          <div class="flex items-center justify-between p-4 pb-2">
+            <!-- Logo -->
+            <h2 class="text-[#131811] text-lg font-bold leading-tight tracking-[-0.015em]">
+              <a href="index.html">DESANTIS LANDSCAPING</a>
+            </h2>
+            
+            <!-- Desktop Navigation (hidden on mobile) -->
+            <nav class="hidden md:flex items-center space-x-8">
+              <a href="index.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Home</a>
+              <a href="services.html" class="text-[#42a112] font-medium">Services</a>
+              <a href="portfolio.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Portfolio</a>
+              <a href="about.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">About</a>
+              <a href="contact.html" class="bg-[#42a112] text-white px-4 py-2 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium">Contact</a>
+            </nav>
+            
+            <!-- Mobile Menu Button (hidden on desktop) -->
+            <button
+              class="md:hidden flex items-center justify-center w-12 h-12 bg-transparent text-[#131811]"
+              onclick="toggleMobileMenu()"
+              aria-label="Toggle mobile menu"
+            >
+              <div class="text-[#131811]" data-icon="List" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </header>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+          <div class="flex flex-col space-y-6">
+            <a href="index.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Home</a>
+            <a href="services.html" class="text-[#42a112] text-lg font-medium" onclick="closeMobileMenu()">Services</a>
+            <a href="portfolio.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Portfolio</a>
+            <a href="about.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">About</a>
+            <a href="contact.html" class="bg-[#42a112] text-white px-4 py-2 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium text-center" onclick="closeMobileMenu()">Contact</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="bg-gradient-to-br from-[#42a112] to-[#3a8f0f] text-white py-16">
+          <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-black mb-4">Our Services</h1>
+            <p class="text-xl opacity-90">Professional landscaping solutions tailored to your needs</p>
+          </div>
+        </div>
+
+        <!-- Services Content -->
+        <div class="max-w-6xl mx-auto px-4 py-12">
+          
+          <!-- Landscape Design -->
+          <div class="mb-16">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <div class="flex items-center mb-4">
+                  <div class="text-[#42a112] mr-4" data-icon="TreePalm" data-size="32px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" fill="currentColor" viewBox="0 0 256 256">
+                      <path d="M237.79,53.23a66.86,66.86,0,0,0-97.74,0,72.21,72.21,0,0,0-12.05,17,72.21,72.21,0,0,0-12-17,66.86,66.86,0,0,0-97.74,0,8,8,0,0,0,2.6,12.85L77,90.55a71.42,71.42,0,0,0-43.36,33.21,70.64,70.64,0,0,0-7.2,54.32A8,8,0,0,0,39,182.36l81-61.68V224a8,8,0,0,0,16,0V120.68l81,61.68a8,8,0,0,0,12.57-4.28,70.64,70.64,0,0,0-7.2-54.32A71.42,71.42,0,0,0,179,90.55l56.22-24.47a8,8,0,0,0,2.6-12.85Z"></path>
+                    </svg>
+                  </div>
+                  <h2 class="text-3xl font-bold text-[#131811]">Landscape Design</h2>
+                </div>
+                <p class="text-[#6f8863] mb-6 leading-relaxed">Transform your outdoor space with our custom landscape design services. We create beautiful, functional gardens that reflect your style and enhance your property's value.</p>
+                <ul class="space-y-2 text-[#131811]">
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Custom garden layouts</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Plant selection and placement</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> 3D design visualization</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Seasonal planning</li>
+                </ul>
+              </div>
+              <div class="bg-gray-200 rounded-xl h-64 bg-cover bg-center" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&h=400&fit=crop")'></div>
+            </div>
+          </div>
+
+          <!-- Garden Maintenance -->
+          <div class="mb-16">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+              <div class="md:order-2">
+                <div class="flex items-center mb-4">
+                  <div class="text-[#42a112] mr-4" data-icon="FlowerLotus" data-size="32px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" fill="currentColor" viewBox="0 0 256 256">
+                      <path d="M245.83,121.63a15.53,15.53,0,0,0-9.52-7.33,73.51,73.51,0,0,0-22.17-2.22c4-19.85,1-35.55-2.06-44.86a16.15,16.15,0,0,0-18.79-10.88,85.53,85.53,0,0,0-28.55,12.12,94.58,94.58,0,0,0-27.11-33.25,16.05,16.05,0,0,0-19.26,0A94.48,94.48,0,0,0,91.26,68.46,85.53,85.53,0,0,0,62.71,56.34,16.15,16.15,0,0,0,43.92,67.22c-3,9.31-6,25-2.06,44.86a73.51,73.51,0,0,0-22.17,2.22,15.53,15.53,0,0,0-9.52,7.33,16,16,0,0,0-1.6,12.27c3.39,12.57,13.8,36.48,45.33,55.32S113.13,208,128.05,208s42.67,0,74-18.78c31.53-18.84,41.94-42.75,45.33-55.32A16,16,0,0,0,245.83,121.63Z"></path>
+                    </svg>
+                  </div>
+                  <h2 class="text-3xl font-bold text-[#131811]">Garden Maintenance</h2>
+                </div>
+                <p class="text-[#6f8863] mb-6 leading-relaxed">Keep your garden looking its best year-round with our comprehensive maintenance services. From pruning to pest control, we handle all aspects of garden care.</p>
+                <ul class="space-y-2 text-[#131811]">
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Regular pruning and trimming</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Fertilization programs</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Pest and disease management</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Seasonal cleanup</li>
+                </ul>
+              </div>
+              <div class="bg-gray-200 rounded-xl h-64 bg-cover bg-center md:order-1" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&h=400&fit=crop")'></div>
+            </div>
+          </div>
+
+          <!-- Hardscaping -->
+          <div class="mb-16">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <div class="flex items-center mb-4">
+                  <div class="text-[#42a112] mr-4" data-icon="FadersHorizontal" data-size="32px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" fill="currentColor" viewBox="0 0 256 256">
+                      <path d="M32,80a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H40A8,8,0,0,1,32,80Zm184,88H176V152a8,8,0,0,0-16,0v48a8,8,0,0,0,16,0V184h40a8,8,0,0,0,0-16Zm-80,0H40a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16Zm-32-56a8,8,0,0,0,8-8V88H216a8,8,0,0,0,0-16H112V56a8,8,0,0,0-16,0v48A8,8,0,0,0,104,112Z"></path>
+                    </svg>
+                  </div>
+                  <h2 class="text-3xl font-bold text-[#131811]">Hardscaping</h2>
+                </div>
+                <p class="text-[#6f8863] mb-6 leading-relaxed">Create stunning outdoor living spaces with our hardscaping services. From patios to retaining walls, we build beautiful and functional stone and concrete features.</p>
+                <ul class="space-y-2 text-[#131811]">
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Patios and walkways</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Retaining walls</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Fire pits and outdoor kitchens</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Water features</li>
+                </ul>
+              </div>
+              <div class="bg-gray-200 rounded-xl h-64 bg-cover bg-center" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&h=400&fit=crop")'></div>
+            </div>
+          </div>
+
+          <!-- Lawn Care -->
+          <div class="mb-16">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+              <div class="md:order-2">
+                <div class="flex items-center mb-4">
+                  <div class="text-[#42a112] mr-4" data-icon="Plant" data-size="32px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32px" height="32px" fill="currentColor" viewBox="0 0 256 256">
+                      <path d="M247.63,39.89a8,8,0,0,0-7.52-7.52c-51.76-3-93.32,12.74-111.18,42.22-11.8,19.49-11.78,43.16-.16,65.74a71.34,71.34,0,0,0-14.17,27L98.33,151c7.82-16.33,7.52-33.35-1-47.49-13.2-21.79-43.67-33.47-81.5-31.25a8,8,0,0,0-7.52,7.52c-2.23,37.83,9.46,68.3,31.25,81.5A45.82,45.82,0,0,0,63.44,168,54.58,54.58,0,0,0,87,162.33l25,25V216a8,8,0,0,0,16,0V186.51a55.61,55.61,0,0,1,12.27-35,73.91,73.91,0,0,0,33.31,8.4,60.9,60.9,0,0,0,31.83-8.86C234.89,133.21,250.67,91.65,247.63,39.89Z"></path>
+                    </svg>
+                  </div>
+                  <h2 class="text-3xl font-bold text-[#131811]">Lawn Care</h2>
+                </div>
+                <p class="text-[#6f8863] mb-6 leading-relaxed">Maintain a lush, healthy lawn with our professional lawn care services. We provide everything from regular mowing to comprehensive lawn health programs.</p>
+                <ul class="space-y-2 text-[#131811]">
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Weekly mowing and edging</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Fertilization and weed control</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Aeration and overseeding</li>
+                  <li class="flex items-center"><span class="text-[#42a112] mr-2">✓</span> Irrigation system maintenance</li>
+                </ul>
+              </div>
+              <div class="bg-gray-200 rounded-xl h-64 bg-cover bg-center md:order-1" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&h=400&fit=crop")'></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Call to Action -->
+        <div class="bg-[#f8faf6] py-16">
+          <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-[#131811] mb-4">Ready to Transform Your Outdoor Space?</h2>
+            <p class="text-[#6f8863] text-lg mb-8">Contact us today for a free consultation and quote for your landscaping project.</p>
+            <a href="contact.html" class="bg-[#42a112] text-white px-8 py-3 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium inline-block">Get Free Quote</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation (Mobile Only) -->
+      <div class="md:hidden">
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-[#f2f4f0] px-4 pb-safe-area-inset-bottom">
+          <div class="flex gap-2 pt-2">
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-[#6f8863] bottom-nav-item" href="index.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#131811] bottom-nav-item active" href="services.html">
+              <div class="text-[#131811] flex h-8 items-center justify-center" data-icon="Tree" data-size="24px" data-weight="fill">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M198.1,62.6a76,76,0,0,0-140.2,0A72.27,72.27,0,0,0,16,127.8C15.89,166.62,47.36,199,86.14,200A71.68,71.68,0,0,0,120,192.49V232a8,8,0,0,0,16,0V192.49A71.45,71.45,0,0,0,168,200l1.86,0c38.78-1,70.25-33.36,70.14-72.18A72.26,72.26,0,0,0,198.1,62.6Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="contact.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="Phone" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="about.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8Z"></path>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

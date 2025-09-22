@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Epilogue%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>Portfolio - DeSantis Landscaping</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-white justify-between group/design-root overflow-x-hidden"
+      style='font-family: Epilogue, "Noto Sans", sans-serif;'
+    >
+      <div>
+        <!-- Header with Desktop Navigation -->
+        <header class="bg-white shadow-sm sticky top-0 z-50">
+          <div class="flex items-center justify-between p-4 pb-2">
+            <!-- Logo -->
+            <h2 class="text-[#131811] text-lg font-bold leading-tight tracking-[-0.015em]">
+              <a href="index.html">DESANTIS LANDSCAPING</a>
+            </h2>
+            
+            <!-- Desktop Navigation (hidden on mobile) -->
+            <nav class="hidden md:flex items-center space-x-8">
+              <a href="index.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Home</a>
+              <a href="services.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">Services</a>
+              <a href="portfolio.html" class="text-[#42a112] font-medium">Portfolio</a>
+              <a href="about.html" class="text-[#131811] hover:text-[#42a112] transition-colors duration-200 font-medium">About</a>
+              <a href="contact.html" class="bg-[#42a112] text-white px-4 py-2 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium">Contact</a>
+            </nav>
+            
+            <!-- Mobile Menu Button (hidden on desktop) -->
+            <button
+              class="md:hidden flex items-center justify-center w-12 h-12 bg-transparent text-[#131811]"
+              onclick="toggleMobileMenu()"
+              aria-label="Toggle mobile menu"
+            >
+              <div class="text-[#131811]" data-icon="List" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path
+                    d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+                  ></path>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </header>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+          <div class="flex flex-col space-y-6">
+            <a href="index.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Home</a>
+            <a href="services.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">Services</a>
+            <a href="portfolio.html" class="text-[#42a112] text-lg font-medium" onclick="closeMobileMenu()">Portfolio</a>
+            <a href="about.html" class="text-[#131811] text-lg font-medium hover:text-[#42a112] transition-colors duration-200" onclick="closeMobileMenu()">About</a>
+            <a href="contact.html" class="bg-[#42a112] text-white px-4 py-2 rounded-lg hover:bg-[#3a8f0f] transition-colors duration-200 font-medium text-center" onclick="closeMobileMenu()">Contact</a>
+          </div>
+        </div>
+
+        <!-- Page Header -->
+        <div class="bg-gradient-to-br from-[#42a112] to-[#3a8f0f] text-white py-16">
+          <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-black mb-4">Our Portfolio</h1>
+            <p class="text-xl opacity-90">Explore our recent landscaping projects and transformations</p>
+          </div>
+        </div>
+
+        <!-- Portfolio Filter -->
+        <div class="max-w-6xl mx-auto px-4 py-8">
+          <div class="text-center">
+            <div class="inline-flex flex-wrap justify-center gap-4 bg-[#f8faf6] p-2 rounded-lg">
+              <button class="portfolio-filter active px-4 py-2 rounded-md font-medium transition-all duration-200" data-filter="all">All Projects</button>
+              <button class="portfolio-filter px-4 py-2 rounded-md font-medium transition-all duration-200" data-filter="design">Design</button>
+              <button class="portfolio-filter px-4 py-2 rounded-md font-medium transition-all duration-200" data-filter="hardscaping">Hardscaping</button>
+              <button class="portfolio-filter px-4 py-2 rounded-md font-medium transition-all duration-200" data-filter="maintenance">Maintenance</button>
+              <button class="portfolio-filter px-4 py-2 rounded-md font-medium transition-all duration-200" data-filter="lawn">Lawn Care</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="max-w-7xl mx-auto px-4 pb-12">
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+            
+            <!-- Project 1 -->
+            <div class="portfolio-item" data-category="design hardscaping">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl bg-gray-200 h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop")'>
+                  <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
+                      <h3 class="text-xl font-bold mb-2">Modern Garden Design</h3>
+                      <p class="text-sm">Complete landscape transformation</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <h3 class="text-lg font-bold text-[#131811] mb-2">Modern Garden Design</h3>
+                  <p class="text-[#6f8863] text-sm mb-2">A complete backyard transformation featuring contemporary design elements, natural stone pathways, and drought-resistant plantings.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Landscape Design</span>
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Hardscaping</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="portfolio-item" data-category="hardscaping">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl bg-gray-200 h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop")'>
+                  <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
+                      <h3 class="text-xl font-bold mb-2">Stone Patio & Fire Pit</h3>
+                      <p class="text-sm">Outdoor entertainment space</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <h3 class="text-lg font-bold text-[#131811] mb-2">Stone Patio & Fire Pit</h3>
+                  <p class="text-[#6f8863] text-sm mb-2">Custom stone patio with built-in fire pit and seating area, perfect for year-round outdoor entertaining.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Hardscaping</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="portfolio-item" data-category="design maintenance">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl bg-gray-200 h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop")'>
+                  <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
+                      <h3 class="text-xl font-bold mb-2">Residential Garden</h3>
+                      <p class="text-sm">Seasonal flower beds</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <h3 class="text-lg font-bold text-[#131811] mb-2">Residential Garden Makeover</h3>
+                  <p class="text-[#6f8863] text-sm mb-2">Beautiful perennial garden beds with seasonal color rotation and low-maintenance design principles.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Garden Design</span>
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Maintenance</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="portfolio-item" data-category="lawn maintenance">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl bg-gray-200 h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop")'>
+                  <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
+                      <h3 class="text-xl font-bold mb-2">Lawn Restoration</h3>
+                      <p class="text-sm">Complete lawn renovation</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <h3 class="text-lg font-bold text-[#131811] mb-2">Lawn Restoration Project</h3>
+                  <p class="text-[#6f8863] text-sm mb-2">Complete lawn renovation including soil preparation, seeding, and irrigation system installation.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Lawn Care</span>
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Maintenance</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="portfolio-item" data-category="design hardscaping">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl bg-gray-200 h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop")'>
+                  <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
+                      <h3 class="text-xl font-bold mb-2">Water Feature Garden</h3>
+                      <p class="text-sm">Pond and waterfall installation</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <h3 class="text-lg font-bold text-[#131811] mb-2">Water Feature Garden</h3>
+                  <p class="text-[#6f8863] text-sm mb-2">Tranquil garden space featuring a natural stone pond, waterfall, and surrounding native plantings.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Water Features</span>
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Hardscaping</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="portfolio-item" data-category="hardscaping">
+              <div class="group cursor-pointer">
+                <div class="relative overflow-hidden rounded-xl bg-gray-200 h-64 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop")'>
+                  <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-center">
+                      <h3 class="text-xl font-bold mb-2">Retaining Wall</h3>
+                      <p class="text-sm">Slope stabilization solution</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <h3 class="text-lg font-bold text-[#131811] mb-2">Decorative Retaining Wall</h3>
+                  <p class="text-[#6f8863] text-sm mb-2">Functional and beautiful retaining wall system with integrated lighting and terraced planting areas.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Hardscaping</span>
+                    <span class="bg-[#42a112] text-white text-xs px-2 py-1 rounded">Lighting</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Before & After Section -->
+        <div class="bg-[#f8faf6] py-16">
+          <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-[#131811] text-center mb-12">Before & After Transformations</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 mb-12">
+              <div>
+                <h3 class="text-xl font-bold text-[#131811] mb-4">Backyard Renovation</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-sm font-medium text-[#6f8863] mb-2">Before</p>
+                    <div class="bg-gray-300 rounded-lg h-48 bg-cover bg-center" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop&sat=-100")'></div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-[#6f8863] mb-2">After</p>
+                    <div class="bg-gray-200 rounded-lg h-48 bg-cover bg-center" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop")'></div>
+                  </div>
+                </div>
+                <p class="text-[#6f8863] mt-4">Complete transformation from overgrown yard to beautiful entertaining space with patio, fire pit, and landscaped beds.</p>
+              </div>
+              
+              <div>
+                <h3 class="text-xl font-bold text-[#131811] mb-4">Front Yard Curb Appeal</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-sm font-medium text-[#6f8863] mb-2">Before</p>
+                    <div class="bg-gray-300 rounded-lg h-48 bg-cover bg-center" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop&sat=-100")'></div>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-[#6f8863] mb-2">After</p>
+                    <div class="bg-gray-200 rounded-lg h-48 bg-cover bg-center" style='background-image: url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop")'></div>
+                  </div>
+                </div>
+                <p class="text-[#6f8863] mt-4">Enhanced curb appeal with new walkway, foundation plantings, and seasonal color displays that increased property value.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Testimonials in Portfolio -->
+        <div class="max-w-6xl mx-auto px-4 py-16">
+          <h2 class="text-3xl font-bold text-[#131811] text-center mb-12">What Our Clients Say</h2>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-[#dfe5dc]">
+              <div class="flex items-center mb-4">
+                <div class="bg-gray-200 w-12 h-12 rounded-full bg-cover bg-center mr-4" style='background-image: url("https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=100&h=100&fit=crop&crop=face")'></div>
+                <div>
+                  <h4 class="font-semibold text-[#131811]">Sarah Johnson</h4>
+                  <p class="text-[#6f8863] text-sm">Homeowner</p>
+                </div>
+              </div>
+              <p class="text-[#6f8863] text-sm italic">"DeSantis Landscaping transformed our backyard into an amazing outdoor living space. The attention to detail and quality of work exceeded our expectations."</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-[#dfe5dc]">
+              <div class="flex items-center mb-4">
+                <div class="bg-gray-200 w-12 h-12 rounded-full bg-cover bg-center mr-4" style='background-image: url("https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face")'></div>
+                <div>
+                  <h4 class="font-semibold text-[#131811]">Mike Chen</h4>
+                  <p class="text-[#6f8863] text-sm">Business Owner</p>
+                </div>
+              </div>
+              <p class="text-[#6f8863] text-sm italic">"Professional, reliable, and creative. They designed a beautiful low-maintenance landscape that looks great year-round and fits our busy lifestyle perfectly."</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-[#dfe5dc]">
+              <div class="flex items-center mb-4">
+                <div class="bg-gray-200 w-12 h-12 rounded-full bg-cover bg-center mr-4" style='background-image: url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face")'></div>
+                <div>
+                  <h4 class="font-semibold text-[#131811]">David Rodriguez</h4>
+                  <p class="text-[#6f8863] text-sm">Retiree</p>
+                </div>
+              </div>
+              <p class="text-[#6f8863] text-sm italic">"The team was fantastic from start to finish. They listened to our ideas and created something even better than we imagined. Highly recommend!"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="bg-gradient-to-r from-[#42a112] to-[#3a8f0f] text-white py-16">
+          <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Start Your Project?</h2>
+            <p class="text-xl opacity-90 mb-8">Let's create something beautiful together. Contact us for your free consultation.</p>
+            <a href="contact.html" class="bg-white text-[#42a112] px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-200 font-medium inline-block">Get Free Consultation</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation (Mobile Only) -->
+      <div class="md:hidden">
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-[#f2f4f0] px-4 pb-safe-area-inset-bottom">
+          <div class="flex gap-2 pt-2">
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-[#6f8863] bottom-nav-item" href="index.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="House" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="services.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="Tree" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M198.1,62.6a76,76,0,0,0-140.2,0A72.27,72.27,0,0,0,16,127.8C15.89,166.62,47.36,199,86.14,200A71.68,71.68,0,0,0,120,192.49V232a8,8,0,0,0,16,0V192.49A71.45,71.45,0,0,0,168,200l1.86,0c38.78-1,70.25-33.36,70.14-72.18A72.26,72.26,0,0,0,198.1,62.6Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="contact.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="Phone" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46Z"></path>
+                </svg>
+              </div>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[#6f8863] bottom-nav-item" href="about.html">
+              <div class="text-[#6f8863] flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8Z"></path>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Portfolio filter functionality
+      document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll('.portfolio-filter');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            const filter = this.getAttribute('data-filter');
+            
+            // Update active state
+            filterButtons.forEach(btn => {
+              btn.classList.remove('active', 'bg-[#42a112]', 'text-white');
+              btn.classList.add('text-[#6f8863]');
+            });
+            this.classList.add('active', 'bg-[#42a112]', 'text-white');
+            this.classList.remove('text-[#6f8863]');
+            
+            // Filter portfolio items
+            portfolioItems.forEach(item => {
+              if (filter === 'all' || item.getAttribute('data-category').includes(filter)) {
+                item.style.display = 'block';
+                setTimeout(() => {
+                  item.style.opacity = '1';
+                  item.style.transform = 'scale(1)';
+                }, 10);
+              } else {
+                item.style.opacity = '0';
+                item.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                  item.style.display = 'none';
+                }, 300);
+              }
+            });
+          });
+        });
+
+        // Initialize first filter as active
+        filterButtons[0].classList.add('bg-[#42a112]', 'text-white');
+        filterButtons[0].classList.remove('text-[#6f8863]');
+      });
+    </script>
+  </body>
+</html>
